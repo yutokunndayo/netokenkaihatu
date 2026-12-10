@@ -1,0 +1,28 @@
+{
+  "name": "server-assistant",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "predev": "npm run build -w @server-assistant/shared",
+    "dev": "concurrently -n web,api,worker -c blue,green,magenta \"npm run dev -w @server-assistant/web\" \"npm run dev -w @server-assistant/api\" \"npm run dev -w @server-assistant/worker\"",
+    "build": "npm run build -w @server-assistant/shared && npm run build -w @server-assistant/api && npm run build -w @server-assistant/worker && npm run build -w @server-assistant/web",
+    "typecheck": "npm run typecheck -w @server-assistant/shared && npm run typecheck -w @server-assistant/api && npm run typecheck -w @server-assistant/worker && npm run typecheck -w @server-assistant/web",
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "concurrently": "^10.1.0",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.75.0"
+  }
+}
